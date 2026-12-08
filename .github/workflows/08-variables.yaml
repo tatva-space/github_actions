@@ -8,7 +8,8 @@ on:
 env:
     GLOBAL_VAR: "I am a global variable"
     OVERRIDE_VAR: "I am a global variable that will be overridden"
-    UNDEFINED_VAR_WITH_DEFAULT: "${{ env.UNDEFINED_VAR || 'I am a default value for an undefined variable' }}"
+    UNDEFINED_VAR_WITH_DEFAULT: ${{ env.UNDEFINED_VAR || 'I am a default value for an undefined variable' }}
+
 jobs:
   echo:
     runs-on: ubuntu-latest
