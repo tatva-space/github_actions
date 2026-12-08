@@ -1,0 +1,35 @@
+name: 08 - Variables
+run-name: 08 - Variables
+
+on:
+  push:
+  workflow_dispatch:
+
+env:
+    GLOBAL_VAR: "I am a global variable"
+    OVERRIDE_VAR: "I am a global variable that will be overridden"
+jobs:
+  echo:
+    runs-on: ubuntu-latest
+    env:
+        JOB_VAR: "I am a job variable"
+        OVERRIDE_VAR: "I am a job variable that will override the global one"
+    steps:
+      - name: Print Env Variables
+        env:
+          STEP_VAR: "I am a step variable"
+        run: |
+            echo "STEP_VAR: $STEP_VAR"
+            echo "STEP_VAR: ${{ env.STEP_VAR }}"
+            echo "JOB_VAR: $JOB_VAR"
+            echo "JOB_VAR: ${{ env.JOB_VAR }}"
+            echo "GLOBAL_VAR: $GLOBAL_VAR"
+            echo "GLOBAL_VAR: ${{ env.GLOBAL_VAR }}"
+            echo "OVERRIDE_VAR: $OVERRIDE_VAR"
+            echo "OVERRIDE_VAR: ${{ env.OVERRIDE_VAR }}"
+      - name: Override Env Variables
+        env:
+          OVERRIDE_VAR: "I am a step variable that will override the job and global ones"
+        run: |
+            echo "OVERRIDE_VAR: $OVERRIDE_VAR"
+            echo "OVERRIDE_VAR: ${{ env.OVERRIDE_VAR }}"
