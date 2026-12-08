@@ -22,19 +22,19 @@ jobs:
           STEP_VAR: "I am a step variable"
         run: |
             echo "STEP_VAR: $STEP_VAR"
-            echo "STEP_VAR: ${{ vars.STEP_VAR }}"
+            echo "STEP_VAR: ${{ env.STEP_VAR }}"
             echo "JOB_VAR: $JOB_VAR"
-            echo "JOB_VAR: ${{ vars.JOB_VAR }}"
+            echo "JOB_VAR: ${{ env.JOB_VAR }}"
             echo "GLOBAL_VAR: $GLOBAL_VAR"
-            echo "GLOBAL_VAR: ${{ vars.GLOBAL_VAR }}"
+            echo "GLOBAL_VAR: ${{ env.GLOBAL_VAR }}"
             echo "OVERRIDE_VAR: $OVERRIDE_VAR"
-            echo "OVERRIDE_VAR: ${{ vars.OVERRIDE_VAR }}"
+            echo "OVERRIDE_VAR: ${{ env.OVERRIDE_VAR }}"
       - name: Override Env Variables
         env:
           OVERRIDE_VAR: "I am a step variable that will override the job and global ones"
         run: |
             echo "OVERRIDE_VAR: $OVERRIDE_VAR"
-            echo "OVERRIDE_VAR: ${{ vars.OVERRIDE_VAR }}"
+            echo "OVERRIDE_VAR: ${{ env.OVERRIDE_VAR }}"
   echo2:
     runs-on: ubuntu-latest
     steps:
@@ -73,5 +73,4 @@ jobs:
     steps:
       - name: Print Undefined Env Variable with Default
         run: |
-            echo "UNDEFINED_VAR_WITH_DEFAULT: $UNDEFINED_VAR_WITH_DEFAULT"
-            echo "UNDEFINED_VAR_WITH_DEFAULT: ${{ vars.UNDEFINED_VAR_WITH_DEFAULT }}"
+            echo "UNDEFINED_VAR_WITH_DEFAULT: ${{ vars.UNDEFINED_VAR || 'I am a default value for an undefined variable' }}"
