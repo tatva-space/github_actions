@@ -8,6 +8,7 @@ on:
 env:
     GLOBAL_VAR: "I am a global variable"
     OVERRIDE_VAR: "I am a global variable that will be overridden"
+    UNDEFINED_VAR_WITH_DEFAULT: "${{ env.UNDEFINED_VAR || 'I am a default value for an undefined variable' }}"
 jobs:
   echo:
     runs-on: ubuntu-latest
@@ -33,3 +34,43 @@ jobs:
         run: |
             echo "OVERRIDE_VAR: $OVERRIDE_VAR"
             echo "OVERRIDE_VAR: ${{ env.OVERRIDE_VAR }}"
+  echo2:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print Env Variables
+        run: |
+            echo "Org Env Variables:"
+            echo "ORG_VAR: ${{ env.ORG_VAR }}"
+            echo "ORG_OVERRIDE_VAR: ${{ env.ORG_OVERRIDE_VAR }}"
+            echo "REPO_VAR: ${{ env.REPO_VAR }}"
+  echo-sandbox:
+    runs-on: ubuntu-latest
+    environment: 'SANDBOX'
+    steps:
+      - name: Print Env Variables
+        run: |
+          echo "Org Env Variables:"
+          echo "ORG_VAR: ${{ env.ORG_VAR }}"
+          echo "ORG_OVERRIDE_VAR: ${{ env.ORG_OVERRIDE_VAR }}"
+          echo "REPO_VAR: ${{ env.REPO_VAR }}"
+          echo "REPO_VAR: ${{ env.REPO_VAR }}"
+
+  echo-prod:
+      runs-on: ubuntu-latest
+      environment: 'PROD'
+      steps:
+        - name: Print Env Variables
+          run: |
+            echo "Org Env Variables:"
+            echo "ORG_VAR: ${{ env.ORG_VAR }}"
+            echo "ORG_OVERRIDE_VAR: ${{ env.ORG_OVERRIDE_VAR }}"
+            echo "REPO_VAR: ${{ env.REPO_VAR }}"
+            echo "REPO_VAR: ${{ env.REPO_VAR }}"
+
+  echo-undefined:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print Undefined Env Variable with Default
+        run: |
+            echo "UNDEFINED_VAR_WITH_DEFAULT: $UNDEFINED_VAR_WITH_DEFAULT"
+            echo "UNDEFINED_VAR_WITH_DEFAULT: ${{ env.UNDEFINED_VAR_WITH_DEFAULT }}"
