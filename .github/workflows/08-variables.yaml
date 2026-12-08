@@ -46,7 +46,7 @@ jobs:
             echo "REPO_VAR: ${{ env.REPO_VAR }}"
   echo-sandbox:
     runs-on: ubuntu-latest
-    environment: 'SANDBOX'
+    environment: SANDBOX
     steps:
       - name: Print Env Variables
         run: |
@@ -58,7 +58,7 @@ jobs:
 
   echo-prod:
       runs-on: ubuntu-latest
-      environment: 'PROD'
+      environment: PROD
       steps:
         - name: Print Env Variables
           run: |
