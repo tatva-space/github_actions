@@ -15,6 +15,9 @@ jobs:
         include:
           - node-version: 23.x
             os: ubuntu-latest
+          - node-version: 24.x
+            os: windows-latest
+            tag: experimental
 
     steps:
       - name: Set up Node.js ${{ matrix.node-version }}
@@ -22,6 +25,16 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
 
+      - name: Fail if experimental tag is used
+        if: matrix.tag == 'experimental'
+        run: |
+          echo "This is an experimental build and will fail"
+          exit 1
+
       - name: Perform some tests
         run: |
           echo "Running tests on Node.js ${{ matrix.node-version }} and OS ${{ matrix.os }}"
+          sleep 10
+
+      - name: Upload test results
+        run: echo "Uploading test results for Node.js ${{ matrix.node-version }} and OS ${{ matrix.os }}"
