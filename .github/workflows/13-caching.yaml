@@ -37,7 +37,7 @@ jobs:
       - name: Calculate cache key
         id: cache-key
         run: |
-          echo "CACHE_KEY=${{ runner.os }}-node-${{ github.event.inputs.node-version }}-${{ hashFiles('13-caching/react-app/node_modules/package-lock.json') }}" >> "$GITHUB_OUTPUT"
+          echo "CACHE_KEY=${{ runner.os }}-node-${{ github.event.inputs.node-version }}-${{ hashFiles('13-caching/react-app/package-lock.json') }}" >> "$GITHUB_OUTPUT"
 
       - name: Download node modules cache
         uses: actions/cache@v6
@@ -72,7 +72,7 @@ jobs:
         id: node-modules-cache
         with:
           path: ./13-caching/react-app/node_modules
-          key: ${{ steps.install-dependencies.outputs.dependency-cache-key }}
+          key: ${{ needs.install-dependencies.outputs.dependency-cache-key }}
 
       - name: Run unit tests
         run: npm run test
@@ -101,7 +101,7 @@ jobs:
         id: node-modules-cache
         with:
           path: ./13-caching/react-app/node_modules
-          key: ${{ steps.install-dependencies.outputs.dependency-cache-key }}
+          key: ${{ needs.install-dependencies.outputs.dependency-cache-key }}
 
       - name: Build project
         run: npm run build
