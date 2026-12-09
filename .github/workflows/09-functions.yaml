@@ -9,9 +9,7 @@ jobs:
       runs-on: ubuntu-latest
       steps:
         - name: Print PR Title and Body
-          run: |
-            echo PR Title: "${{ github.event.pull_request.title }}"
-            echo PR Body: "${{ github.event.pull_request.body }}"
+          run: echo "${{ github.event.pull_request.title }}"
 
         - name: Print PR Labels
           run: |
