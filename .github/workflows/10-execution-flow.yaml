@@ -1,7 +1,7 @@
 name: 10 - Execution Flow
 
 on:
-  push:
+#  push:
   workflow_dispatch:
     inputs:
       pass-unit-tests:
