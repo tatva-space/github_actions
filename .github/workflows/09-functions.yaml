@@ -13,6 +13,16 @@ jobs:
             echo "PR Title: ${{ github.event.pull_request.title }}"
             echo "PR Body: ${{ github.event.pull_request.body }}"
 
+        - name: Print PR Labels
+          run: |
+            cat <<EOF 
+            ${{ toJSON(github.event.pull_request.labels) }}
+            EOF
+
+        - name: Bug Step
+          if: ${{ !cancelled() && contains(github.event.pull_request.title, 'fix') }}
+          run: echo "This step will only run if the PR has a 'bug' label"
+
         - name: Sleep for 20 seconds
           run: sleep 20
 
