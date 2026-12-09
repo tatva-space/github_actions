@@ -3,6 +3,9 @@ name: 14 - Working with Artifacts
 on:
   workflow_dispatch:
 
+env:
+  build-artifact-key: 14-app-${{ github.sha }}
+  test-coverage-key: 14-test-coverage-${{ github.sha }}
 
 jobs:
   test-build:
@@ -33,7 +36,13 @@ jobs:
         run: npm ci
 
       - name: Run tests
-        run: npm test
+        run: npm test -- --coverage
+
+      - name: Upload test results
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.test-coverage-key }}
+          path: ./14-artifacts/react-app/coverage
 
       - name: Build application
         run: npm run build
@@ -41,7 +50,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-artifact@v7
         with:
-          name: 14-app
+          name: ${{ env.build-artifact-key }}
           path: ./14-artifacts/react-app/build
 
   deploy:
@@ -51,7 +60,7 @@ jobs:
       - name: Download artifact
         uses: actions/download-artifact@v4
         with:
-          name: 14-app
+          name: ${{ env.build-artifact-key }}
           path: build
       - name: Show folder structure
         run: ls -R
