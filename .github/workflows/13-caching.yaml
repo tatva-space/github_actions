@@ -31,10 +31,17 @@ jobs:
         with:
           node-version: ${{ github.event.inputs.node-version }}
 
+      - name: Cache node modules
+        uses: actions/cache@v3
+        if: ${{ github.event.inputs.use-cache }}
+        id: node-modules-cache
+        with:
+          path: ./13-caching/react-app/node_modules
+          key: ${{ runner.os }}-node-${{ github.event.inputs.node-version }}-${{ hashFiles('13-caching/react-app/node_modules/package-lock.json') }}
+
       - name: Install dependencies
-        run: |
-          pwd
-          npm ci
+        if: steps.node-modules-cache.cache-hit != true
+        run: npm ci
 
       - name: Run unit tests
         run: npm run test
