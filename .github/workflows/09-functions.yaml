@@ -1,0 +1,32 @@
+name: 09 - Functions
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+    echo:
+      runs-on: ubuntu-latest
+      steps:
+        - name: Failing Step
+          run: exit 1
+
+        - name: I will be skipped if the previous step fails
+          if: ${{ success() }}
+          run: echo "This step will be skipped if the previous step fails"
+
+        - name: I will execute if the previous step fails
+          if: ${{ failure() }}
+          run: echo "This step will execute if the previous step fails"
+
+        - name: I will execute if the previous step fails or succeeds
+          if: ${{ always() }}
+          run: echo "This step will execute if the previous step fails or succeeds"
+
+        - name: I will execute
+          if: ${{ !cancelled() }}
+          run: echo "This step will execute if the workflow is not cancelled"
+
+        - name: I will execute if the previous step was cancelled
+          if: ${{ cancelled() }}
+          run: echo "This step will execute if the previous step was cancelled"
