@@ -8,8 +8,7 @@ on:
         type: boolean
         default: true
 
-
-job:
+jobs:
   caching:
     runs-on: ubuntu-latest
     defaults:
