@@ -25,7 +25,10 @@ jobs:
 
       - name: Build Step
         id: build
-        run: echo "status=${{ inputs.build-status }}" >> $GITHUB_OUTPUT
+        run: |
+          echo "Simulating build process..."
+          echo "$GITHUB_OUTPUT"
+          echo "status=${{ inputs.build-status }}" >> $GITHUB_OUTPUT
 
   deploy:
     runs-on: ubuntu-latest
