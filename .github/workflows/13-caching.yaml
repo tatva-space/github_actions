@@ -37,7 +37,7 @@ jobs:
       - name: Calculate cache key
         id: cache-key
         run: |
-          echo "CACHE_KEY=${{ runner.os }}-node-${{ github.event.inputs.node-version }}-${{ hashFiles('13-caching/react-app/node_modules/package-lock.json') }}" >> $GITHUB_OUTPUT
+          echo "CACHE_KEY=${{ runner.os }}-node-${{ github.event.inputs.node-version }}-${{ hashFiles('13-caching/react-app/node_modules/package-lock.json') }}" >> "$GITHUB_OUTPUT"
 
       - name: Download node modules cache
         uses: actions/cache@v6
