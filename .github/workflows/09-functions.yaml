@@ -10,8 +10,8 @@ jobs:
       steps:
         - name: Print PR Title and Body
           run: |
-            echo "PR Title: ${{ github.event.pull_request.title }}"
-            echo "PR Body: ${{ github.event.pull_request.body }}"
+            echo PR Title: "${{ github.event.pull_request.title }}"
+            echo PR Body: "${{ github.event.pull_request.body }}"
 
         - name: Print PR Labels
           run: |
