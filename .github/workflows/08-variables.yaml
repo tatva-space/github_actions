@@ -54,7 +54,6 @@ jobs:
           echo "ORG_VAR: ${{ vars.ORG_VAR }}"
           echo "ORG_OVERRIDE_VAR: ${{ vars.ORG_OVERRIDE_VAR }}"
           echo "REPO_VAR: ${{ vars.REPO_VAR }}"
-          echo "REPO_VAR: ${{ vars.REPO_VAR }}"
 
   echo-prod:
       runs-on: ubuntu-latest
@@ -66,7 +65,6 @@ jobs:
             echo "ORG_VAR: ${{ vars.ORG_VAR }}"
             echo "ORG_OVERRIDE_VAR: ${{ vars.ORG_OVERRIDE_VAR }}"
             echo "REPO_VAR: ${{ vars.REPO_VAR }}"
-            echo "REPO_VAR: ${{ env.REPO_VAR }}"
 
   echo-undefined:
     runs-on: ubuntu-latest
