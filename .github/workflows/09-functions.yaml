@@ -23,9 +23,6 @@ jobs:
           if: ${{ !cancelled() && contains(github.event.pull_request.title, 'fix') }}
           run: echo "This step will only run if the PR has a 'bug' label"
 
-        - name: Failing Step
-          run: exit 1
-
         - name: I will be skipped if the previous step fails
           if: ${{ success() }}
           run: echo "This step will be skipped if the previous step fails"
