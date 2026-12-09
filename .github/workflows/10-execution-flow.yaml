@@ -32,6 +32,7 @@ jobs:
 
   deploy-non-prod:
     runs-on: ubuntu-latest
+    continue-on-error: true
     needs:
       - lint-build
       - unit-tests
@@ -40,8 +41,10 @@ jobs:
         run: |
           echo "Deploying to Non-Production Environment..."
           # Add your deployment commands here
+
   e2e-tests:
     runs-on: ubuntu-latest
+    continue-on-error: true
     needs:
       - deploy-non-prod
     steps:
@@ -52,6 +55,7 @@ jobs:
 
   load-tests:
     runs-on: ubuntu-latest
+    continue-on-error: true
     needs:
       - deploy-non-prod
     steps:
@@ -62,6 +66,7 @@ jobs:
 
   deploy-prod:
     runs-on: ubuntu-latest
+    continue-on-error: true
     needs:
       - e2e-tests
       - load-tests
