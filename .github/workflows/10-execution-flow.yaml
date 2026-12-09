@@ -1,0 +1,72 @@
+name: 10 - Execution Flow
+
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      pass-unit-tests:
+        type: boolean
+        description: 'Whether to run unit tests'
+        default: true
+
+jobs:
+  lint-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lint and Build
+        run: |
+          echo "Linting and Building the project..."
+          # Add your linting and build commands here
+
+  unit-tests:
+    runs-on: ubuntu-latest
+    needs: lint-build
+    steps:
+      - name: Run Unit Tests
+        run: |
+          echo "Running Unit Tests..."
+          # Add your unit test commands here
+      - name: Failing Results
+        if: ${{ !inputs.pass-unit-tests }}
+        run: exit 1
+
+  deploy-non-prod:
+    runs-on: ubuntu-latest
+    needs:
+      - lint-build
+      - unit-tests
+    steps:
+      - name: Deploy to Non-Production Environment
+        run: |
+          echo "Deploying to Non-Production Environment..."
+          # Add your deployment commands here
+  e2e-tests:
+    runs-on: ubuntu-latest
+    needs:
+      - deploy-non-prod
+    steps:
+      - name: Run End-to-End Tests
+        run: |
+          echo "Running End-to-End Tests..."
+          # Add your end-to-end test commands here
+
+  load-tests:
+    runs-on: ubuntu-latest
+    needs:
+      - deploy-non-prod
+    steps:
+      - name: Run Load Tests
+        run: |
+          echo "Running Load Tests..."
+          # Add your load test commands here  
+
+  deploy-prod:
+    runs-on: ubuntu-latest
+    needs:
+      - e2e-tests
+      - load-tests
+    steps:
+      - name: Deploy to Production Environment
+        run: |
+          echo "Deploying to Production Environment..."
+          # Add your production deployment commands here
