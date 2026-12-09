@@ -23,9 +23,6 @@ jobs:
           if: ${{ !cancelled() && contains(github.event.pull_request.title, 'fix') }}
           run: echo "This step will only run if the PR has a 'bug' label"
 
-        - name: Sleep for 20 seconds
-          run: sleep 20
-
         - name: Failing Step
           run: exit 1
 
