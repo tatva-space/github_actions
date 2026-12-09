@@ -1,0 +1,42 @@
+name: 11 - Working with Inputs
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        type: boolean
+        description: Whether to perform a dry run
+        default: false
+      target:
+        type: environment
+        description: 'Which environment to deploy to'
+        required: true
+      tag:
+        type: string
+        description: 'Tag to deploy'
+        options:
+          - v1.0.0
+          - v1.1.0
+          - v1.2.0
+        default: v1.2.0
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build Step
+        run: |
+          echo "Dry Run: ${{ inputs.dry-run }}"
+          echo "Target Environment: ${{ inputs.target }}"
+          echo "Tag: ${{ inputs.tag }}"
+
+  deploy:
+    runs-on: ubuntu-latest
+    if: ${{ !inputs.dry-run && success() }}
+    environment: ${{ inputs.target }}
+    steps:
+      - name: Deploy Step
+        run: |
+          echo "Dry Run: ${{ inputs.dry-run }}"
+          echo "Target Environment: ${{ inputs.target }}"
+          echo "Tag: ${{ inputs.tag }}"
