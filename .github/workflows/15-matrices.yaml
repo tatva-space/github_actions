@@ -60,6 +60,13 @@ jobs:
           - color: blue
             shape: triangle
             size: medium
+          - shape: circle
+            size: medium
+            opacity: 75
+          - color: red
+            shape: square
+            size: medium
+            opacity: 100
     steps:
       - name: Print matrix values
         run: |
