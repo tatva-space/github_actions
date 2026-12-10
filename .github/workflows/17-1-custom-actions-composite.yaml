@@ -2,6 +2,13 @@ name: 17- 1 - Custom Actions - Composite
 
 on:
   workflow_dispatch:
+    inputs:
+      target-env:
+        description: Which environment to target
+        type: choice
+        options:
+          - dev
+          - prod
 
 env:
   working-directory: 17-custom-actions/react-app
@@ -21,6 +28,7 @@ jobs:
         with:
           node-version: '20.x'
           working-directory: ${{ env.working-directory }}
+          target-env: 'dev'
 
       - name: Test
         run: npm run test
