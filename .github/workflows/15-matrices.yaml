@@ -56,6 +56,7 @@ jobs:
         shape: [ circle, square ]
         size: [ small, large ]
         include:
+          - opacity: 50
           - color: blue
             shape: triangle
             size: medium
@@ -66,7 +67,13 @@ jobs:
             shape: square
             size: medium
             opacity: 100
-          - opacity: 50
+        exclude:
+          - color: green
+            shape: square
+            size: small
+            opacity: 50
+          - color: red
+          - opacity: 75
     steps:
       - name: Print matrix values
         run: |
