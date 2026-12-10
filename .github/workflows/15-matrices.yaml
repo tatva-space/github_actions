@@ -73,7 +73,7 @@ jobs:
             size: small
             opacity: 50
           - color: red
-          - opacity: 75
+          - size: small
     steps:
       - name: Print matrix values
         run: |
