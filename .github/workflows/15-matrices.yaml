@@ -47,7 +47,7 @@ jobs:
         run: echo "Uploading test results for Node.js ${{ matrix.node-version }} and OS ${{ matrix.os }}"
 
   include-example:
-    name: ${{ matrix.color }}-${{ matrix.shape }}-${{ matrix.size }}
+    name: ${{ matrix.color }}-${{ matrix.shape }}-${{ matrix.size }}-${{ matrix.opacity }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: true
@@ -63,4 +63,4 @@ jobs:
     steps:
       - name: Print matrix values
         run: |
-          echo "Color-Shape-Size: ${{ matrix.color }}-${{ matrix.shape }}-${{ matrix.size }}"
+          echo "Color-Shape-Size-Opacity: ${{ matrix.color }}-${{ matrix.shape }}-${{ matrix.size }}-${{ matrix.opacity}}"
