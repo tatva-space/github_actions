@@ -24,8 +24,7 @@ runs:
       uses: actions/cache@v6
       with:
         path: ${{ inputs.working-directory }}
-        # key: ${{ runner.os }}-node-modules-${{ inputs.node-version }}-${{ hashFiles(format('{0}/package-lock.json', inputs.working-directory)) }}
-        key: ${{ runner.os }}-node-modules-${{ inputs.node-version }}-${{ hashFiles('${{ inputs.working-directory }}/package-lock.json') }}
+        key: ${{ runner.os }}-node-modules-${{ inputs.node-version }}-${{ hashFiles(format('{0}/package-lock.json', inputs.working-directory)) }}
 
     - name: Install Dependencies
       if: steps.node-cache.outputs.cache-hit != 'true'
