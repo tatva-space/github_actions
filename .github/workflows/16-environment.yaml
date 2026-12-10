@@ -4,12 +4,6 @@ run-name: 16 - Working with Environment Variables | env - ${{ inputs.target-envi
 
 on:
   workflow_dispatch:
-    inputs:
-      target-environment:
-        type: environment
-        description: 'Environment to use'
-        required: true
-        default: SANDBOX
 
 jobs:
   deploy-staging:
