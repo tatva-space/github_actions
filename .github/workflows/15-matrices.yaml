@@ -71,7 +71,6 @@ jobs:
           - color: green
             shape: square
             size: small
-            opacity: 50
           - color: red
           - size: large
     steps:
