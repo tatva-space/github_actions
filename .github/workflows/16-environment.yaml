@@ -7,11 +7,7 @@ on:
         type: environment
         description: 'Environment to use'
         required: true
-        default: 'dev'
-        options:
-          - dev
-          - staging
-          - prod
+        default: SANDBOX
 
 jobs:
   echo:
