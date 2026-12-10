@@ -2,11 +2,18 @@ name: 15 - Working with Matrices
 
 on:
   workflow_dispatch:
+    inputs:
+      trigger-backwards-compatibility:
+        description: 'Trigger backwards compatibility job'
+        required: false
+        type: boolean
+        default: false
 
 jobs:
   backwards-compatibility:
     name: ${{ matrix.os }}-${{ matrix.node-version }}
     runs-on: ${{ matrix.os }}
+    if: ${{ github.event.inputs.trigger-backwards-compatibility == 'true' }}
     strategy:
       fail-fast: true
       matrix:
