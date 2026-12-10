@@ -1,5 +1,7 @@
 name: 16 - Working with Environment Variables
 
+run-name: 16 - Working with Environment Variables | env - ${{ inputs.target-environment }}
+
 on:
   workflow_dispatch:
     inputs:
