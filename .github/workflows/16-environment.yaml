@@ -12,15 +12,32 @@ on:
         default: SANDBOX
 
 jobs:
-  echo:
+  deploy-staging:
     runs-on: ubuntu-latest
-    environment: ${{ inputs.target-environment }}
+    environment: SANDBOX
     env:
-      TARGET_ENVIRONMENT: ${{ inputs.target-environment }}
       domain-prefix: ${{ vars.DOMAIN_PREFIX || 'default-prefix' }}
     steps:
       - name: Echo Environment Name
         run: |
-          echo "The selected environment is ${{ env.TARGET_ENVIRONMENT }}"
           echo "The domain prefix is ${{ env.domain-prefix }}"
+          echo "Deploying to staging"
+  e2e-tests:
+    runs-on: ubuntu-latest
+    needs: deploy-staging
+    steps:
+      - name: E2E Tests
+        run: echo "Running E2E Tests"
+
+  deploy-prod:
+    runs-on: ubuntu-latest
+    needs: e2e-tests
+    environment: PROD
+    env:
+      domain-prefix: ${{ vars.DOMAIN_PREFIX || 'default-prefix' }}
+    steps:
+      - name: Echo Environment Name
+        run: |
+          echo "The domain prefix is ${{ env.domain-prefix }}"
+          echo "Deploying to PROD"
 
