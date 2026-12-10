@@ -38,3 +38,21 @@ jobs:
 
       - name: Upload test results
         run: echo "Uploading test results for Node.js ${{ matrix.node-version }} and OS ${{ matrix.os }}"
+
+  include-example:
+    name: ${{ matrix.color }}-${{ matrix.shape }}-${{ matrix.size }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        color: [ red, green ]
+        shape: [ circle, square ]
+        size: [ small, large ]
+        include:
+          - color: blue
+            shape: triangle
+            size: medium
+    steps:
+      - name: Print matrix values
+        run: |
+          echo "Color-Shape-Size: ${{ matrix.color }}-${{ matrix.shape }}-${{ matrix.size }}"
