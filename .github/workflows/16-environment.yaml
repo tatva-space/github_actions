@@ -1,0 +1,28 @@
+name: 16 - Working with Environment Variables
+
+on:
+  workflow_dispatch:
+    inputs:
+      target-environment:
+        type: environment
+        description: 'Environment to use'
+        required: true
+        default: 'dev'
+        options:
+          - dev
+          - staging
+          - prod
+
+jobs:
+  echo:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.target-environment }}
+    env:
+      TARGET_ENVIRONMENT: ${{ inputs.target-environment }}
+      domain-prefix: ${{ vars.DOMAIN_PREFIX || 'default-prefix' }}
+    steps:
+      - name: Echo Environment Name
+        run: |
+          echo "The selected environment is ${{ env.TARGET_ENVIRONMENT }}"
+          echo "The domain prefix is ${{ env.domain-prefix }}"
+
