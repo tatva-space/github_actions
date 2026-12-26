@@ -1,6 +1,7 @@
 name: Update npm dependencies
 description: Checks if there are updates to NPM Packages and create a PR with the update packages*.json files.
 
-run:
+runs:
   using: node20
   main: index.js
+
