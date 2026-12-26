@@ -1,2 +1,4 @@
 node_modeles
 .idea
+
+!.github/actions/**/node_modules
